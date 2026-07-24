@@ -95,7 +95,7 @@ Module 1 where install and sign-in issues are most likely to eat time. By the en
 attendee has a project-aware Claude Code with a working rulebook and memory.
 ---
 # Get the tools on your machine
-- Install Claude Code — one command in PowerShell
+- Install Claude Code — one line in VS Code's terminal (PowerShell or Git Bash)
 - Sign in with your Enterprise account
 - Two faces, one Claude: the VS Code chat panel and the terminal
 - Panel = friendly daily driver (plan to approve, diffs to check)
@@ -108,7 +108,10 @@ to work around a PowerShell script-execution policy yourselves; that's an IT pol
 Teach both faces: the extension's chat panel (a plan to review before Claude acts + side-by-side
 diffs) is the friendly default; the terminal is where Session 2's git/python/az commands live, and
 where the status line — model, context, cost, session — confirms Claude Code is live. Guidance for
-the room: panel by default, terminal when a step needs a typed command.
+the room: panel by default, terminal when a step needs a typed command. Do the install itself inside
+VS Code's terminal (PowerShell by default, or Git Bash if that's their shell), and close/reopen the
+terminal afterward so the claude command lands on PATH — that restart is the #1 fix for "claude not
+recognized."
 ---
 # Checkpoint: say hello
 - Typed "Hello" to Claude — panel or terminal

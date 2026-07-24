@@ -67,31 +67,52 @@ in, you talk to it inside VS Code either as a **chat panel** (the friendly, ever
 install it once, then meet it in two places. Nothing about VS Code, Windows, or PowerShell changes;
 Claude Code sits on top of what you already use.
 
-### Step 1 — Install and sign in (once)
+### Step 1 — Install and sign in (once, inside VS Code)
 
-1. **Install Claude Code.** Open PowerShell (Start menu → type `PowerShell` → Enter) and run:
+Do the whole install in VS Code's own terminal — no separate window — so everything stays in one place.
 
-   ```powershell
-   irm https://claude.ai/install.ps1 | iex
-   ```
+1. **Open VS Code and open your project folder.** **File → Open Folder…** and pick the folder you'll
+   work in. This matters: Claude anchors its rulebook and memory to whatever folder is open, so always
+   open the project *first*.
 
-   This downloads and runs Anthropic's own installer. It does not need Administrator rights and
-   finishes in under two minutes.
+2. **Open the built-in terminal.** Menu bar → **Terminal → New Terminal** (or press `` Ctrl+` ``). It
+   opens along the bottom of the window. On Windows it starts as **PowerShell** by default; if your
+   team's shell is **Git Bash**, pick it from the small dropdown (`⌄`) at the top-right of the terminal.
 
-   ![screenshot: the Claude Code installer running in a PowerShell window](screenshots/claude-code-installer.png)
+   ![screenshot: opening a new terminal panel from VS Code's Terminal menu](screenshots/vscode-terminal-open.png)
 
-2. **Sign in with your Enterprise account.** Type `claude` and press Enter. The first time, it opens
-   a sign-in prompt in your browser.
+3. **Install Claude Code** — paste the one line for your shell and press Enter:
+
+   - **PowerShell** (the Windows default — needs nothing installed first):
+
+     ```powershell
+     irm https://claude.ai/install.ps1 | iex
+     ```
+
+   - **Git Bash** (requires Git for Windows to be installed already):
+
+     ```bash
+     curl -fsSL https://claude.ai/install.sh | bash
+     ```
+
+   Either one downloads and runs Anthropic's own installer — no Administrator rights, done in under two
+   minutes. *(For a Microsoft-stack shop, PowerShell is the simplest: nothing to install beforehand.)*
+
+   ![screenshot: the Claude Code installer running in VS Code's integrated terminal](screenshots/claude-code-installer.png)
+
+4. **Close and reopen the terminal.** Click the terminal's trash-can (🗑) to close it, then `` Ctrl+` ``
+   to open a fresh one. This step is required: the installer adds the `claude` command to your PATH,
+   and a terminal only picks that up after it restarts. Skipping it is the #1 reason `claude` "isn't
+   recognized" in the next step.
+
+5. **Sign in with your Enterprise account.** In the fresh terminal, type `claude` and press Enter. The
+   first time, it opens a sign-in prompt in your browser.
 
    > **Before you sign in:** confirm the exact provisioning method with your Claude admin —
    > Enterprise accounts vary (some use single sign-on, others a console-issued key), so don't
    > guess. Your facilitator will confirm this on the day if it isn't settled yet.
 
    ![screenshot: the Claude Code sign-in prompt in a browser window](screenshots/claude-code-sign-in.png)
-
-3. **Open your project folder in VS Code.** **File → Open Folder…** and pick the folder you'll work
-   in. This matters: Claude anchors its rulebook and memory to whatever folder is open, so always
-   open the project *first*.
 
 ### Step 2 — Face A: the extension (the chat panel)
 
@@ -109,21 +130,18 @@ side-by-side view of every change.
 
 ### Step 3 — Face B: the terminal (the fuller cockpit)
 
-A **terminal** is a plain text window where you type commands and read typed replies — no icons, no
-mouse. It's exactly like the PowerShell windows you already use; here it's just where you and Claude
-talk. You'll need one open anyway for the commands in Session 2, so meet it now.
+You've already met Face B — it's the same VS Code terminal you installed and signed in from. A
+**terminal** is just a plain text window where you type commands and read typed replies; it's exactly
+like the PowerShell windows you already use. You'll lean on it for Session 2's commands, so get
+comfortable with it now.
 
-1. **Open VS Code's built-in terminal:** menu bar → **Terminal** → **New Terminal** (or press
-   `` Ctrl+` ``). It opens along the bottom of the window, already inside your project folder.
-
-   ![screenshot: opening a new terminal panel from VS Code's Terminal menu](screenshots/vscode-terminal-open.png)
-
-2. **Start Claude:** type `claude` and press Enter. A **status line** appears — the row showing your
-   model, context used, cost, and session time. That row means Claude Code is live in this folder.
+1. **Claude is already running here** from the sign-in step. Look at the **status line** — the row
+   showing your model, context used, cost, and session time. That row means Claude Code is live in
+   this folder. *(If you closed the terminal, press `` Ctrl+` `` and type `claude` to bring it back.)*
 
    ![screenshot: the Claude Code status line in a VS Code terminal — model, context, cost, session](screenshots/claude-terminal-statusline.png)
 
-3. **Say hello:** type `Hello` and press Enter to confirm it answers here too.
+2. **Say hello:** type `Hello` and press Enter to confirm it answers here too.
 
    ![screenshot: a plain "Hello" typed to Claude Code with its reply shown](screenshots/claude-hello-reply.png)
 
