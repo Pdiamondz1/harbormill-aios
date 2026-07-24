@@ -99,25 +99,26 @@ attendee has a project-aware Claude Code with a working rulebook and memory.
 - Sign in with your Enterprise account
 - Two faces, one Claude: the VS Code chat panel and the terminal
 - Panel = friendly daily driver (plan to approve, diffs to check)
-- Terminal = the fuller cockpit; watch for the status line
+- Terminal = the fuller cockpit — run commands, switch models
 - Say hello in either — get a reply back
 @notes:
 ~20 minutes. Confirm before the session that every attendee's Enterprise account provisioning
 method (SSO vs. a console-issued key) is already known — don't guess this live, and don't try
 to work around a PowerShell script-execution policy yourselves; that's an IT policy question.
 Teach both faces: the extension's chat panel (a plan to review before Claude acts + side-by-side
-diffs) is the friendly default; the terminal is where Session 2's git/python/az commands live, and
-where the status line — model, context, cost, session — confirms Claude Code is live. Guidance for
-the room: panel by default, terminal when a step needs a typed command. Do the install itself inside
-VS Code's terminal (PowerShell by default, or Git Bash if that's their shell), and close/reopen the
-terminal afterward so the claude command lands on PATH — that restart is the #1 fix for "claude not
-recognized."
+diffs) is the friendly default; the terminal is where Session 2's git/python/az commands live.
+Guidance for the room: panel by default, terminal when a step needs a typed command. Do the install
+itself inside VS Code's terminal (PowerShell by default, or Git Bash if that's their shell), and
+close/reopen the terminal afterward so the claude command lands on PATH — that restart is the #1 fix
+for "claude not recognized." Optional polish: a fresh install shows no model/cost readout; if you want
+one, run /statusline and describe it (Claude builds the script) — but pre-test on Windows, it may need
+Git Bash/jq, and nothing depends on it.
 ---
 # Checkpoint: say hello
 - Typed "Hello" to Claude — panel or terminal
 - Got a plain-English reply back
-- In the terminal, the status line appeared: model, cost, session
 - That's the round trip working end to end
+- (Optional polish: /statusline adds a model/context/cost readout)
 @notes:
 Don't move on until every attendee has actually done this themselves, not just watched you do
 it. If `claude` isn't recognized, closing and reopening the terminal once usually fixes it —

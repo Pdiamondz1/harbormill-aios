@@ -135,15 +135,31 @@ You've already met Face B — it's the same VS Code terminal you installed and s
 like the PowerShell windows you already use. You'll lean on it for Session 2's commands, so get
 comfortable with it now.
 
-1. **Claude is already running here** from the sign-in step. Look at the **status line** — the row
-   showing your model, context used, cost, and session time. That row means Claude Code is live in
-   this folder. *(If you closed the terminal, press `` Ctrl+` `` and type `claude` to bring it back.)*
-
-   ![screenshot: the Claude Code status line in a VS Code terminal — model, context, cost, session](screenshots/claude-terminal-statusline.png)
+1. **Claude is already running here** from the sign-in step — you'll see the Claude Code prompt (a
+   `>` waiting for input) and a line showing the current permission mode. That prompt *is* Face B,
+   live. *(If you closed the terminal, press `` Ctrl+` `` and type `claude` to bring it back.)*
 
 2. **Say hello:** type `Hello` and press Enter to confirm it answers here too.
 
    ![screenshot: a plain "Hello" typed to Claude Code with its reply shown](screenshots/claude-hello-reply.png)
+
+**Optional — add a status line (the cockpit readout).** A fresh install does *not* show a
+model/context/cost row at the bottom; that's a small extra you turn on, and the easy way is to have
+Claude build it for you. Type:
+
+```text
+/statusline show the model, context left, session cost, and git branch
+```
+
+Claude writes a tiny status-line script and the one settings entry that points at it, and the row
+then appears at the bottom of every session. It's pure polish — it consumes no tokens and nothing
+depends on it — so treat it as a nice-to-have, not a required step.
+
+![screenshot: the Claude Code status line in a VS Code terminal — model, context, cost, session](screenshots/claude-terminal-statusline.png)
+
+> **Windows note for facilitators:** `/statusline` may generate a shell script that expects Git Bash
+> (and `jq`) on the machine. Pre-test it on the session device; if it doesn't render cleanly, leave it
+> off — it's optional polish and the training doesn't hinge on it.
 
 **Which face, when?** Use the **chat panel** for everyday directing — it's the friendlier read, and
 it shows you a plan to approve and diffs to check. Drop to the **terminal** when a step needs a typed
@@ -151,9 +167,9 @@ command (all of Session 2's `git`, `python`, and `az` steps), or when you want t
 the status line, `/model` to switch models, and the like. It's one Claude; pick whichever the moment
 calls for.
 
-**✅ Checkpoint:** Claude replied to your `Hello` — in the panel, the terminal, or both — and in the
-terminal you saw the status line appear. That's the round trip working end to end: you typed plain
-English, Claude answered in plain English.
+**✅ Checkpoint:** Claude replied to your `Hello` — in the panel, the terminal, or both. That's the
+round trip working end to end: you typed plain English, Claude answered in plain English. *(The
+cockpit status line is optional polish, above — not part of this checkpoint.)*
 
 ### Troubleshooting
 

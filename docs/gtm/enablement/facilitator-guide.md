@@ -48,7 +48,7 @@ Taught from `setup-guide.md`. Ends with a project-aware Claude Code — a workin
 | Module | Timing | Agenda | Checkpoint — confirm before moving on |
 |---|---|---|---|
 | 0 — What you're about to do | 10 min | Orient the room: the director/developer framing, the spine sentence, the 5-pieces overview, and that the five build toward one thing — a loop. | Each attendee can name the 5 pieces in their own words and repeat the spine sentence back without looking. |
-| 1 — Get the tools on your machine | 20 min | Install + sign in, then show **both faces**: the VS Code chat panel and the terminal (where the status line confirms Claude is live). | Each attendee got a reply to "Hello" (panel or terminal), and saw the status line in the terminal. |
+| 1 — Get the tools on your machine | 20 min | Install + sign in, then show **both faces**: the VS Code chat panel and the terminal (the cockpit; optionally add a status line with `/statusline`). | Each attendee got a reply to "Hello" (panel or terminal). |
 | 2 — Give Claude its rulebook | 15 min | Model `CLAUDE.md` + `PROJECT_CONTEXT.md` on the Contoso example, then have Claude draft each attendee's own pair. | Ask Claude "What are we building?" — it answers correctly from the attendee's own `PROJECT_CONTEXT.md`, not Contoso's. |
 | 3 — Give Claude a memory | 10 min | Tell Claude one true, useful fact to remember; find where it saved it. | Start a brand-new chat and ask "What do you remember about us?" — Claude recalls the saved fact, unprompted. |
 

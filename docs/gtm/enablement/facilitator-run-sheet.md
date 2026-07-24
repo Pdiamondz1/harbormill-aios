@@ -9,7 +9,7 @@ One page to keep beside you during delivery. Beats + timings only — the teachi
 | By | Beat | Land it before moving on (✅) |
 |---|---|---|
 | 0:00 | **Deck framing** (6 slides) + **M0 Orient** — 10m — director/developer, the spine, the 5 pieces, meet Contoso | Room can name the 5 pieces + repeat the spine |
-| 0:10 | **M1 Get the tools** — 20m — install, sign in, then **two faces**: VS Code chat panel + terminal (status line = live) | Each person: "Hello" → a reply (panel or terminal) |
+| 0:10 | **M1 Get the tools** — 20m — install, sign in, then **two faces**: VS Code chat panel + terminal (panel = friendly, terminal = commands) | Each person: "Hello" → a reply (panel or terminal) |
 | 0:30 | **M2 Rulebook** — 15m — model `CLAUDE.md`+`PROJECT_CONTEXT` on Contoso, draft their own | "What are we building?" → right, from *their* project |
 | 0:45 | **M3 Memory** — 10m — save one true fact, find where it landed | New chat: "What do you remember about us?" → recalls it |
 | 0:55 | **End** — project-aware Claude (rulebook + memory) | — |
