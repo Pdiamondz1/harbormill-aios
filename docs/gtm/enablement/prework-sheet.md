@@ -13,9 +13,11 @@ facilitator; some of it is on IT to unlock, not you.
 2. **Sign in** with your work Claude account (the Enterprise account your admin set up). If the sign-in
    asks something you don't recognize, stop and ask your admin — don't guess.
 3. **Add the VS Code extension.** Open VS Code → Extensions (the squares icon on the left) → search
-   **"Claude Code"** → Install.
-4. **Say hello.** In VS Code, open a terminal (Terminal menu → New Terminal), start Claude, and type
-   **Hello**. ✅ **You're ready when Claude replies.** That's it — leave it there.
+   **"Claude Code"** → Install. This is the **chat panel** — the friendly, everyday face.
+4. **Say hello.** Either type **Hello** into the panel's "Ask Claude to edit…" box, *or* open a
+   terminal (Terminal menu → New Terminal), type `claude`, and type **Hello** — in the terminal you'll
+   also see a **status line** (model, cost, session) that means Claude Code is live. ✅ **You're ready
+   when Claude replies.** That's it — leave it there.
 
 ## Make sure these are true (ask IT if you're not sure)
 

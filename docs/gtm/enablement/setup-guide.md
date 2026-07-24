@@ -46,6 +46,13 @@ Claude Code, set up the Harbormill way, is **five pieces** working together. Thi
 If any of those five words is new to you, that's fine — that's what
 [`00-glossary.md`](00-glossary.md) is for.
 
+**What the five pieces are *for*.** They aren't five ends in themselves — they exist to build one
+thing: a **loop**. A loop is a repeating job Claude does the same way every time, that eventually
+runs *without you*. You'll run the loop by hand all through these sessions (Module 4 names its five
+steps); a skill (Module 6) saves those steps; putting a saved job on a schedule is that same loop
+with you stepped out. That last part is the whole reason to set any of this up — and it's what
+Harbormill means by a "loop." Everything from here builds toward it.
+
 **✅ Checkpoint:** before moving on, you should be able to name the 5 pieces above in your own
 words, and repeat the spine sentence back without looking. If you can't yet, re-read this module —
 everything else builds on it.
@@ -54,12 +61,13 @@ everything else builds on it.
 
 ## Module 1 — Get the tools on your machine
 
-**What / why.** Claude Code is a program you run from a terminal. You'll install it once, sign in
-with your work account, and add a VS Code extension so it feels like a normal part of your editor
-instead of a separate tool. Nothing about VS Code, Windows, or PowerShell changes — Claude Code
-sits on top of what you already use.
+**What / why.** Claude Code runs **two ways, and you'll use both.** Once it's installed and signed
+in, you talk to it inside VS Code either as a **chat panel** (the friendly, everyday face) *or* in a
+**terminal** (the fuller cockpit, and where you'll run commands later). Same Claude either way — you
+install it once, then meet it in two places. Nothing about VS Code, Windows, or PowerShell changes;
+Claude Code sits on top of what you already use.
 
-### Do it
+### Step 1 — Install and sign in (once)
 
 1. **Install Claude Code.** Open PowerShell (Start menu → type `PowerShell` → Enter) and run:
 
@@ -72,8 +80,8 @@ sits on top of what you already use.
 
    ![screenshot: the Claude Code installer running in a PowerShell window](screenshots/claude-code-installer.png)
 
-2. **Sign in with your Enterprise account.** Still in PowerShell, type `claude` and press Enter.
-   The first time, it opens a sign-in prompt in your browser.
+2. **Sign in with your Enterprise account.** Type `claude` and press Enter. The first time, it opens
+   a sign-in prompt in your browser.
 
    > **Before you sign in:** confirm the exact provisioning method with your Claude admin —
    > Enterprise accounts vary (some use single sign-on, others a console-issued key), so don't
@@ -81,28 +89,53 @@ sits on top of what you already use.
 
    ![screenshot: the Claude Code sign-in prompt in a browser window](screenshots/claude-code-sign-in.png)
 
-3. **Install the VS Code extension.** Open VS Code. Click the Extensions icon on the left-hand
-   sidebar (or press `Ctrl+Shift+X`), search for **Claude Code**, and click **Install** on the one
-   published by Anthropic. This gives you the same Claude Code inside VS Code — a chat panel, a
-   plan you can review before Claude acts, and a side-by-side view of any change it makes —
-   instead of a separate window.
+3. **Open your project folder in VS Code.** **File → Open Folder…** and pick the folder you'll work
+   in. This matters: Claude anchors its rulebook and memory to whatever folder is open, so always
+   open the project *first*.
+
+### Step 2 — Face A: the extension (the chat panel)
+
+This is the friendly, everyday face — a chat box, a plan you can approve *before* Claude acts, and a
+side-by-side view of every change.
+
+1. Click the **Extensions** icon on the left sidebar (or press `Ctrl+Shift+X`), search **Claude
+   Code**, and click **Install** on the one published by **Anthropic** — confirm the publisher, a
+   similarly-named community extension is not the same thing.
 
    ![screenshot: searching "Claude Code" in the VS Code Extensions panel](screenshots/vscode-extensions-search.png)
 
-4. **What a terminal is, and how to open one in VS Code.** A terminal is a plain text window
-   where you type commands and see typed replies back — no icons, no mouse clicks. It's exactly
-   like the PowerShell windows you already use; this is just where you and Claude talk to each
-   other. In VS Code: menu bar → **Terminal** → **New Terminal** (or press `` Ctrl+` ``).
+2. Open the panel and type `Hello` into the **"Ask Claude to edit…"** box. When Claude replies,
+   Face A works. This is the face to reach for by default.
+
+### Step 3 — Face B: the terminal (the fuller cockpit)
+
+A **terminal** is a plain text window where you type commands and read typed replies — no icons, no
+mouse. It's exactly like the PowerShell windows you already use; here it's just where you and Claude
+talk. You'll need one open anyway for the commands in Session 2, so meet it now.
+
+1. **Open VS Code's built-in terminal:** menu bar → **Terminal** → **New Terminal** (or press
+   `` Ctrl+` ``). It opens along the bottom of the window, already inside your project folder.
 
    ![screenshot: opening a new terminal panel from VS Code's Terminal menu](screenshots/vscode-terminal-open.png)
 
-5. **Say hello.** In the terminal, inside any folder, type `claude` and press Enter to start a
-   session (skip this if it's still running from step 2). Type `Hello` and press Enter.
+2. **Start Claude:** type `claude` and press Enter. A **status line** appears — the row showing your
+   model, context used, cost, and session time. That row means Claude Code is live in this folder.
+
+   ![screenshot: the Claude Code status line in a VS Code terminal — model, context, cost, session](screenshots/claude-terminal-statusline.png)
+
+3. **Say hello:** type `Hello` and press Enter to confirm it answers here too.
 
    ![screenshot: a plain "Hello" typed to Claude Code with its reply shown](screenshots/claude-hello-reply.png)
 
-**✅ Checkpoint:** you said hello to Claude in the terminal and got a reply back. That's the whole
-loop working end to end — you typed plain English, Claude answered in plain English.
+**Which face, when?** Use the **chat panel** for everyday directing — it's the friendlier read, and
+it shows you a plan to approve and diffs to check. Drop to the **terminal** when a step needs a typed
+command (all of Session 2's `git`, `python`, and `az` steps), or when you want the fuller cockpit —
+the status line, `/model` to switch models, and the like. It's one Claude; pick whichever the moment
+calls for.
+
+**✅ Checkpoint:** Claude replied to your `Hello` — in the panel, the terminal, or both — and in the
+terminal you saw the status line appear. That's the round trip working end to end: you typed plain
+English, Claude answered in plain English.
 
 ### Troubleshooting
 
@@ -117,6 +150,10 @@ loop working end to end — you typed plain English, Claude answered in plain En
 - **The VS Code extension search shows nothing, or several similarly-named results.** Confirm the
   publisher is **Anthropic** before installing; a similarly-titled community extension is not the
   same thing.
+- **The extension opened a chat panel, but you wanted a terminal (or vice-versa).** That's expected —
+  the extension's default face *is* the chat panel. For a terminal, use `` Ctrl+` `` (or Terminal →
+  New Terminal) and type `claude`; to switch the panel back, there's a "Switch back in Settings" link
+  in the panel itself. Both are the same Claude.
 
 ---
 

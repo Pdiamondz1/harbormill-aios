@@ -1,6 +1,6 @@
 # Screenshots — capture guide
 
-These are the 19 images the kit's docs reference. This guide says exactly what each one should show,
+These are the 20 images the kit's docs reference. This guide says exactly what each one should show,
 what to name it, and how to capture them **without leaking anything** into the reusable kit.
 
 The docs reference each image by an exact filename (e.g. `![screenshot: …](screenshots/claude-hello-reply.png)`).
@@ -30,6 +30,7 @@ Use the filenames below verbatim, or the image won't appear.
 | 🔒 `claude-code-sign-in.png` | The sign-in prompt in a browser — crop the account email |
 | `vscode-extensions-search.png` | Searching "Claude Code" in the VS Code Extensions panel |
 | `vscode-terminal-open.png` | Opening a new terminal from VS Code's Terminal menu |
+| 🔒 `claude-terminal-statusline.png` | The Claude Code **status line** in a VS Code terminal (model · context · cost · session) — crop any account/promo banner; the model name varies by plan |
 | `claude-hello-reply.png` | ✅ A plain "Hello" typed to Claude Code, with its reply shown |
 | `vscode-claude-md-example.png` | The Contoso example's `CLAUDE.md` open in the editor |
 | `vscode-new-file-claude-md.png` | Claude's drafted `CLAUDE.md` shown for review |
@@ -74,7 +75,8 @@ Follow this top to bottom; it matches the session flow.
   1. Installer running in PowerShell → `claude-code-installer.png`
   2. 🔒 Browser sign-in prompt *(crop the email)* → `claude-code-sign-in.png`
   3. Extensions panel with "Claude Code" searched → `vscode-extensions-search.png`
-  4. New terminal opened from the Terminal menu → `vscode-terminal-open.png`
+  4. New terminal opened from the Terminal menu → `vscode-terminal-open.png`,
+     then 🔒 the status line after `claude` starts *(crop any promo banner)* → `claude-terminal-statusline.png`
   5. ✅ "Hello" typed + Claude's reply → `claude-hello-reply.png`
 - Module 2 — Rulebook
   6. Contoso `CLAUDE.md` open in the editor → `vscode-claude-md-example.png`

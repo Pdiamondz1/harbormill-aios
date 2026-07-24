@@ -97,20 +97,24 @@ attendee has a project-aware Claude Code with a working rulebook and memory.
 # Get the tools on your machine
 - Install Claude Code — one command in PowerShell
 - Sign in with your Enterprise account
-- Add the VS Code extension
-- Open a terminal — just a window where you type and read replies
-- Say hello to Claude, get a reply back
+- Two faces, one Claude: the VS Code chat panel and the terminal
+- Panel = friendly daily driver (plan to approve, diffs to check)
+- Terminal = the fuller cockpit; watch for the status line
+- Say hello in either — get a reply back
 @notes:
 ~20 minutes. Confirm before the session that every attendee's Enterprise account provisioning
 method (SSO vs. a console-issued key) is already known — don't guess this live, and don't try
 to work around a PowerShell script-execution policy yourselves; that's an IT policy question.
-The VS Code extension gives them a chat panel, a plan they can review before Claude acts, and a
-side-by-side diff view — same Claude Code, just inside the editor instead of a separate window.
+Teach both faces: the extension's chat panel (a plan to review before Claude acts + side-by-side
+diffs) is the friendly default; the terminal is where Session 2's git/python/az commands live, and
+where the status line — model, context, cost, session — confirms Claude Code is live. Guidance for
+the room: panel by default, terminal when a step needs a typed command.
 ---
 # Checkpoint: say hello
-- Typed "Hello" to Claude in a terminal
+- Typed "Hello" to Claude — panel or terminal
 - Got a plain-English reply back
-- That's the whole loop working end to end
+- In the terminal, the status line appeared: model, cost, session
+- That's the round trip working end to end
 @notes:
 Don't move on until every attendee has actually done this themselves, not just watched you do
 it. If `claude` isn't recognized, closing and reopening the terminal once usually fixes it —
@@ -231,12 +235,14 @@ sandbox branch before opening the PR — ask Claude to check both in plain Engli
 - Ask in plain English: "Add SVR-CONTOSO-05 to the health check"
 - Claude follows the same 3 saved steps, in order
 - Same result whether the primary or backup owner runs it
+- A skill is the recipe for a loop — work that can eventually run itself
 @notes:
 ~15 minutes. Show the skill file itself first — name, plain description, a short numbered
 procedure, nothing more. The point to land here: they don't need to know or type the skill's
 name to trigger it; describing the job in plain English is enough for Claude to recognize a
 match. This is also a quiet preview of the continuity story — a skill is a runbook recipe that
-doesn't live in one person's head.
+doesn't live in one person's head. The last bullet plants the loop payoff two slides on: a skill
+is where a loop starts.
 ---
 # Checkpoint: the skill ran its steps
 - The new server's row shows up in `report.html`
@@ -265,6 +271,20 @@ ask Claude which Azure DevOps project it's connected to.
 @notes:
 This is the moment that usually lands hardest for a non-technical room: they asked a question
 in plain English and got their own real, live data back, without touching the Azure DevOps UI.
+---
+# The point: a loop that runs without you
+- The five pieces build toward one thing: a loop
+- A loop = a repeating job Claude does the same way every time
+- You ran it by hand today: talk → plan → build → check → save
+- A skill saves those steps; a schedule runs them without you
+- Contoso already is one — the report runs every morning on its own
+@notes:
+~2 minutes, concept only — this is the destination, not a hands-on step, and for a non-technical
+room it's deliberately not "go set up unattended automation" today. Land the through-line:
+everything they installed exists to turn repeating work into something that eventually runs itself.
+A skill (Module 6) is where a loop starts; putting it on a schedule — like the Contoso report's
+daily Task Scheduler run — is the loop running without them. This is also what Harbormill means by
+a "Loop," the thing the wider engagement is about.
 ---
 # Session 2 recap
 - All 5 pieces are now standing

@@ -199,6 +199,13 @@ disk-space check.
 carried out the same three saved steps, in the same order, every time, without you re-explaining any
 of them.
 
+**A skill is the recipe for a loop.** You just turned "add a server to the health check" into
+something Claude does the same way every time, on request. Put that same kind of saved job on a
+*schedule* — the way the Contoso report already runs every morning through Windows Task Scheduler —
+and it runs without you asking at all. That's the destination the five pieces build toward: a
+repeating job that eventually runs itself. Switching on an unattended run is a later, deliberate step
+(not a day-one move), but a skill is where every loop starts.
+
 ### Troubleshooting
 
 - **Claude does the job a different way than the skill describes.** Ask directly: *"Did you use the
@@ -256,9 +263,10 @@ correct, *your-own* list from Azure Boards, without you opening Azure DevOps you
 
 ---
 
-## Appendix — Module 8 (optional): A runbook that maintains itself
+## Appendix — Module 8 (optional): From a skill to a loop
 
-Everything above is enough to run the daily loop on your own. This last piece is optional, self-serve
+This is the worked example of the idea Module 6 ended on — a saved job that maintains itself.
+Everything above is enough to run the daily loop on your own; this last piece is optional, self-serve
 reading for later — nothing in Modules 4–7 depends on it, and it isn't covered live in this session.
 
 **What it is.** A **wiki** is a folder of structured notes Claude can read and add to, the same way
