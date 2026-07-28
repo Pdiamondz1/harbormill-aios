@@ -38,9 +38,13 @@ deliver), and keep `facilitator-run-sheet.md` (a one-page glance card) beside th
 just facilitators — keeps `first-week-cheat-sheet.md`: the one page you'll actually reach for during
 your first week of real use.
 
-**Only have one hour?** There's a compressed, demo-driven single-session variant:
-`one-hour-edition-run-sheet.md` (the ~52-min running order) plus `prework-sheet.md` (the 15 minutes of
-setup attendees do beforehand). The two-session version above stays the thorough, fully-hands-on option.
+**Short on time?** Two compressed single-session formats:
+- **~1 hour, demo-driven** — `one-hour-edition-run-sheet.md` (the ~52-min running order) + `prework-sheet.md`
+  (attendees install beforehand). They watch the flow once, then do the hands-on later.
+- **Under 45 min, live setup** — `under-45-live-run-sheet.md`: install *live* (no prework) and get
+  everyone set up with the **full toolkit**, a rulebook, and memory; the daily loop is a facilitator demo.
+
+The two-session version above stays the thorough, fully-hands-on option.
 
 ## The 5 pieces
 
@@ -57,6 +61,21 @@ Claude Code, set up the Harbormill way, is five pieces working together:
   Claude can read and act on them directly instead of you copy-pasting between windows.
 
 Each piece gets its own hands-on module in `setup-guide.md` and `workflow-runbook.md`.
+
+## The full toolkit (memory, the workflow, and the skills)
+
+The five pieces above are the *mental model*. To actually put the machinery on a trainee's machine —
+the memory, the brainstorm → plan → build **workflow**, skill-*creating*, and ready-made **skills**
+(research, a "what should we automate?" audit, and more) — see **Module 1B** in `setup-guide.md`. Most
+of it is one plugin plus one folder:
+
+- Memory is **built into Claude Code** (on by default, `/memory`) — nothing to download.
+- The **workflow + skill-creating** is the official `superpowers` plugin; live docs are `context7`
+  (`/plugin install …`).
+- The **skills** ship in [`starter-kit/`](starter-kit/) — a **client-safe, reusable** bundle: all seven
+  skills (`.claude/skills/`), a template `CLAUDE.md`/`PROJECT_CONTEXT.md`, a starter knowledge base, and
+  a plain-language install `README.md`. It contains no Harbormill or client specifics, so it can be
+  handed to any client as-is. Copy it into the client's project.
 
 ## How to instantiate this kit for a new client
 
