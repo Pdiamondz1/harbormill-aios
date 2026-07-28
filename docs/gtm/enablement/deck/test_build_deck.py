@@ -25,6 +25,18 @@ Walk them through sign-in slowly.
 """
 
 
+CODE_SAMPLE = """\
+# Module 1 install
+- Paste one line for your shell:
+```
+irm https://claude.ai/install.ps1 | iex
+```
+- Then close and reopen the terminal
+@notes:
+Do the install in VS Code's terminal.
+"""
+
+
 def test_parse_deck_splits_and_reads_fields():
     slides = parse_deck(SAMPLE)
     assert len(slides) == 3
@@ -33,6 +45,32 @@ def test_parse_deck_splits_and_reads_fields():
     assert slides[1].layout == "section"
     assert slides[2].bullets == ["Install Claude Code", "Sign in"]
     assert "sign-in slowly" in slides[2].notes
+
+
+def test_parse_deck_reads_code_blocks_in_order():
+    slides = parse_deck(CODE_SAMPLE)
+    assert len(slides) == 1
+    # body preserves order: bullet, code, bullet
+    assert slides[0].body == [
+        ("bullet", "Paste one line for your shell:"),
+        ("code", "irm https://claude.ai/install.ps1 | iex"),
+        ("bullet", "Then close and reopen the terminal"),
+    ]
+    # the bullets property excludes code lines
+    assert slides[0].bullets == [
+        "Paste one line for your shell:",
+        "Then close and reopen the terminal",
+    ]
+
+
+def test_build_renders_code_block_without_error(tmp_path):
+    md = tmp_path / "deck.md"
+    md.write_text(CODE_SAMPLE, encoding="utf-8")
+    out = tmp_path / "out.pptx"
+    build(md, out, LOGO)
+    assert out.exists()
+    prs = Presentation(str(out))
+    assert len(prs.slides) == 1
 
 
 def test_build_writes_pptx_with_expected_slide_count(tmp_path):

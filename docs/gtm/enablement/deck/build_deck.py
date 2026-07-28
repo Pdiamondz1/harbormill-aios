@@ -10,8 +10,14 @@ deck.md format (slides separated by a line containing only '---'):
     @layout: title | section | content        (optional; default content)
     - a bullet
     - another bullet
+    ```
+    an exact command or prompt to type (rendered monospace, no bullet)
+    ```
     @notes:
     Speaker notes, one or more lines, to end of slide.
+
+Fenced code blocks (``` ... ```) render as monospace command lines so the deck
+can show the exact commands/prompts a trainee types, inline with the bullets.
 """
 from __future__ import annotations
 
@@ -33,6 +39,7 @@ DEFAULT_LOGO = HERE / "assets" / "harbormill-logo.png"
 # Harbormill brand: black wordmark on a warm light plate. Light reads better projected.
 INK = RGBColor(0x0A, 0x0A, 0x0A)
 BG = RGBColor(0xF7, 0xF6, 0xF2)
+CODE_INK = RGBColor(0x0E, 0x4A, 0x5E)  # dark teal — distinguishes commands from prose
 
 EMU_W = Inches(13.333)
 EMU_H = Inches(7.5)
@@ -42,8 +49,14 @@ EMU_H = Inches(7.5)
 class Slide:
     title: str = ""
     layout: str = "content"  # title | section | content
-    bullets: list[str] = field(default_factory=list)
+    # ordered body items: ("bullet", text) | ("code", text)
+    body: list[tuple[str, str]] = field(default_factory=list)
     notes: str = ""
+
+    @property
+    def bullets(self) -> list[str]:
+        """Bullet texts only, in order — kept for callers that want the prose."""
+        return [text for kind, text in self.body if kind == "bullet"]
 
 
 def parse_deck(md: str) -> list[Slide]:
@@ -54,12 +67,19 @@ def parse_deck(md: str) -> list[Slide]:
         slide = Slide()
         note_lines: list[str] = []
         in_notes = False
+        in_code = False
         for line in block.splitlines():
             if line.strip() == "@notes:":
                 in_notes = True
                 continue
             if in_notes:
                 note_lines.append(line)
+                continue
+            if re.match(r"^\s*```", line):  # code fence open/close (```lang allowed)
+                in_code = not in_code
+                continue
+            if in_code:
+                slide.body.append(("code", line.rstrip()))
                 continue
             if re.match(r"^\s*<!--.*-->\s*$", line):
                 continue
@@ -72,10 +92,10 @@ def parse_deck(md: str) -> list[Slide]:
                 continue
             bullet_m = re.match(r"\s*[-*]\s+(.*)", line)
             if bullet_m:
-                slide.bullets.append(bullet_m.group(1).strip())
+                slide.body.append(("bullet", bullet_m.group(1).strip()))
                 continue
             if line.strip():
-                slide.bullets.append(line.strip())
+                slide.body.append(("bullet", line.strip()))
         slide.notes = "\n".join(note_lines).strip()
         slides.append(slide)
     return slides
@@ -100,19 +120,27 @@ def _add_title(slide, text: str, *, size: int, top: float, align=PP_ALIGN.LEFT,
     run.font.color.rgb = INK
 
 
-def _add_bullets(slide, bullets: list[str], *, top: float = 2.3) -> None:
-    if not bullets:
+def _add_body(slide, body: list[tuple[str, str]], *, top: float = 1.9) -> None:
+    """Render bullets and code lines, in order, in one text box."""
+    if not body:
         return
-    box = slide.shapes.add_textbox(Inches(0.9), Inches(top), Inches(11.5), Inches(4.5))
+    box = slide.shapes.add_textbox(Inches(0.9), Inches(top), Inches(11.6), Inches(5.2))
     tf = box.text_frame
     tf.word_wrap = True
-    for i, b in enumerate(bullets):
+    for i, (kind, text) in enumerate(body):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        p.space_after = Pt(10)
         run = p.add_run()
-        run.text = "•  " + b
-        run.font.size = Pt(22)
-        run.font.color.rgb = INK
+        if kind == "code":
+            run.text = text
+            run.font.size = Pt(17)
+            run.font.name = "Consolas"
+            run.font.color.rgb = CODE_INK
+            p.space_after = Pt(6)
+        else:
+            run.text = "•  " + text
+            run.font.size = Pt(21)
+            run.font.color.rgb = INK
+            p.space_after = Pt(9)
 
 
 def _add_logo(slide, logo_path: Path, *, kind: str) -> None:
@@ -149,7 +177,7 @@ def build(md_path, out_path, logo_path=DEFAULT_LOGO) -> None:
         else:
             _add_logo(slide, logo_path, kind="content")
             _add_title(slide, s.title, size=32, top=0.5)
-            _add_bullets(slide, s.bullets, top=2.0)
+            _add_body(slide, s.body, top=1.9)
         if s.notes:
             slide.notes_slide.notes_text_frame.text = s.notes
 
