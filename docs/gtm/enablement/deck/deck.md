@@ -151,6 +151,35 @@ Don't move on until every attendee has actually done this themselves, not just w
 it. If `claude` isn't recognized, closing and reopening the terminal once usually fixes it —
 that restart is the whole point of Module 1's last install step.
 ---
+# Get the full toolkit
+- Install gave you the app — and memory, free (see it: /memory)
+- Add the WORKFLOW: brainstorm → plan → build → make new skills
+- Add ready-made SKILLS: research, "what to automate?", and more
+- One plugin + one folder — a couple of minutes
+@notes:
+This is the "download the rest of the setup" step. Memory is built in — nothing to install. The
+superpowers plugin is the whole thinking workflow, including creating new skills; context7 gives live
+docs. The starter kit's skills folder is the toolbox. ADMIN CHECK FIRST: on managed Enterprise,
+plugin installs can be blocked (strictKnownMarketplaces) — confirm a normal user can run
+`/plugin install` before the session, or the next slide won't run in the room.
+---
+# Module 1B · The commands
+- Add the workflow + live docs:
+```
+/plugin marketplace add anthropics/claude-plugins-official
+/plugin install superpowers@claude-plugins-official
+/plugin install context7@claude-plugins-official
+/reload-plugins
+```
+- Copy the starter kit's `.claude/skills/` into your project root
+- Check it: "What skills do you have available?"
+@notes:
+Type each /plugin line and let it install; /reload-plugins activates them without a restart — the
+marketplace line may say it's already added, that's fine. Then drop the starter kit's .claude/skills/
+folder into the project root; skills are auto-discovered, no list to edit. If /plugin is blocked, that's
+the Enterprise admin setting — hand out the skills folder and have the admin enable superpowers after.
+superpowers = brainstorming/planning/skill-creating; context7 = live library docs.
+---
 # Give Claude its rulebook
 - `CLAUDE.md` — standing rules Claude reads first, every time
 - `PROJECT_CONTEXT.md` — the fuller story underneath it

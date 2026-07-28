@@ -191,6 +191,59 @@ cockpit status line is optional polish, above — not part of this checkpoint.)*
 
 ---
 
+## Module 1B — Install the full toolkit
+
+**What / why.** Installing Claude Code (Module 1) gives you the app and — for free — its **memory**.
+Two more quick steps turn it into the full kit: a **workflow** (so Claude can brainstorm an idea into a
+plan, build it in careful steps, and even create its own new skills) and a **skills folder**
+(ready-made recipes, like automatic research and a "what should we automate?" audit). All of it
+installs in a couple of minutes.
+
+> **Facilitator / admin note — check this BEFORE the session.** On a managed Enterprise account, an
+> admin can block plugin installs (a setting called `strictKnownMarketplaces`). Confirm with your
+> Claude admin that a normal user can run `/plugin install superpowers@claude-plugins-official` — or
+> have them allow the official `anthropics/claude-plugins-official` marketplace. If plugins are
+> blocked, step 2 below won't run in the room.
+
+### Do it
+
+1. **Memory is already on** — you don't install it. Claude Code keeps a per-project memory
+   automatically (Module 3 uses it). See it any time:
+
+   ```text
+   /memory
+   ```
+
+2. **Add the workflow + live docs.** In a Claude session, type each line:
+
+   ```text
+   /plugin marketplace add anthropics/claude-plugins-official
+   /plugin install superpowers@claude-plugins-official
+   /plugin install context7@claude-plugins-official
+   /reload-plugins
+   ```
+
+   `superpowers` is the thinking workflow — brainstorm → plan → build in careful steps → and even
+   **create new skills**. `context7` lets Claude read up-to-date documentation for the tools you use.
+   *(The first line may say the marketplace is already added — that's fine.)*
+
+3. **Add the skills folder.** Copy the starter kit's `.claude/skills/` folder into the root of your
+   project, so you end up with `.claude/skills/…` inside it. Claude finds them automatically — there's
+   no list to edit. See [`starter-kit/README.md`](starter-kit/README.md) for what each skill does.
+
+**✅ Checkpoint:** ask Claude, in plain English: **"What skills do you have available?"** It lists the
+ones you just added — that confirms the toolkit is in place.
+
+### Troubleshooting
+
+- **`/plugin` says it can't add the marketplace, or nothing installs.** Your Enterprise account likely
+  restricts plugins — that's the admin setting in the note above. Ask your Claude admin; it isn't
+  something you change yourself.
+- **Claude doesn't list the new skills.** Confirm the `.claude/skills/` folder is at the *root* of the
+  project folder you have open (not inside a sub-folder), then ask again.
+
+---
+
 ## Module 2 — Give Claude its rulebook
 
 **What / why.** `CLAUDE.md` is the one file Claude reads before doing anything on your project —

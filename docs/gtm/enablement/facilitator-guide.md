@@ -36,6 +36,11 @@ Confirm every line below is true **before the day of the session**, not during i
   prepared to walk one attendee through it live. Modules 5 and 7 both depend on it working.
 - **Azure DevOps MCP server connected** for the target project (a one-time setup done before
   Session 2). Module 7 only confirms this connection live — it isn't set up during the session.
+- **Plugin installs allowed** (if you'll install the toolkit live — Module 1B). Confirm with the
+  Claude admin that a normal user can run `/plugin install superpowers@claude-plugins-official` —
+  managed Enterprise can block it via `strictKnownMarketplaces`. Ask them to allow the official
+  `anthropics/claude-plugins-official` marketplace if needed. A blocked `/plugin` install is the one
+  thing that stalls the toolkit step in the room.
 - **A copy of the kit.** The `docs/gtm/enablement/` folder (or the client's private copy of it) is
   reachable on every attendee's machine before the session starts.
 
