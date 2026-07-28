@@ -13,7 +13,7 @@ packages in v1 · a Windows Task Scheduler entry runs it daily · output is a st
 `report.html`. Source lives in **Azure DevOps** (Azure Repos), not GitHub.
 
 ## Commands (the gate — run before claiming done)
-```bash
+```powershell
 python disk_report.py     # reads servers.txt, writes report.html
 python -m pytest          # unit tests, once added (v1 ships with none — see sample-plan.md)
 ```

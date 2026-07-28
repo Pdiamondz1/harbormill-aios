@@ -76,27 +76,23 @@ Do the whole install in VS Code's own terminal — no separate window — so eve
    open the project *first*.
 
 2. **Open the built-in terminal.** Menu bar → **Terminal → New Terminal** (or press `` Ctrl+` ``). It
-   opens along the bottom of the window. On Windows it starts as **PowerShell** by default; if your
-   team's shell is **Git Bash**, pick it from the small dropdown (`⌄`) at the top-right of the terminal.
+   opens along the bottom of the window and starts in **PowerShell** — the Windows default, and the
+   shell this guide uses throughout. You don't need to change it.
 
    ![screenshot: opening a new terminal panel from VS Code's Terminal menu](screenshots/vscode-terminal-open.png)
 
-3. **Install Claude Code** — paste the one line for your shell and press Enter:
+3. **Install Claude Code** — paste this line and press Enter:
 
-   - **PowerShell** (the Windows default — needs nothing installed first):
+   ```powershell
+   irm https://claude.ai/install.ps1 | iex
+   ```
 
-     ```powershell
-     irm https://claude.ai/install.ps1 | iex
-     ```
+   That downloads and runs Anthropic's own installer — no Administrator rights, nothing to install
+   beforehand, done in under two minutes.
 
-   - **Git Bash** (requires Git for Windows to be installed already):
-
-     ```bash
-     curl -fsSL https://claude.ai/install.sh | bash
-     ```
-
-   Either one downloads and runs Anthropic's own installer — no Administrator rights, done in under two
-   minutes. *(For a Microsoft-stack shop, PowerShell is the simplest: nothing to install beforehand.)*
+   > *Using Git Bash instead?* Only if your team already standardised on it (it needs Git for Windows
+   > installed first). The line there is `curl -fsSL https://claude.ai/install.sh | bash`. Everything
+   > after this step is identical either way — but if you have no reason to switch, stay in PowerShell.
 
    ![screenshot: the Claude Code installer running in VS Code's integrated terminal](screenshots/claude-code-installer.png)
 
@@ -230,16 +226,31 @@ installs in a couple of minutes.
 3. **Get the starter kit.** Your facilitator hands it to you one of two ways:
 
    - **From Azure DevOps** — open the repo in your browser and click **Download as ZIP** (in the
-     "⋯" / Clone menu), then unzip it. No git needed. *(Comfortable with git? `git clone <repo-url>`
-     works too.)*
+     "⋯" / Clone menu). No git needed. *(Comfortable with git? `git clone <repo-url>` works too.)*
    - **From a zip** — save the `starter-kit.zip` your facilitator sent (Teams / email / a shared drive /
-     USB) and unzip it.
+     USB).
 
-   Either way, you end up with a `starter-kit` folder that contains a `.claude/skills` folder.
+   Then unzip it — right-click → **Extract All**, or in the terminal:
 
-4. **Copy the skills into your project.** Copy that `.claude/skills` folder into the root of your
-   project, so you end up with `.claude/skills/…` inside it — in File Explorer, just drag it in. Claude
-   finds the skills automatically; there's no list to edit. See
+   ```powershell
+   Expand-Archive "$HOME\Downloads\starter-kit.zip" "$HOME\Downloads\starter-kit" -Force
+   ```
+
+   Either way, you end up with a `starter-kit` folder that contains a `.claude\skills` folder.
+   *(Saved it somewhere other than Downloads, or under a different name? Change the path in the
+   command to match — that's the only part that varies.)*
+
+4. **Copy the skills into your project.** Run this **from your own project folder** — the folder you
+   opened in VS Code, not from Downloads. Check the terminal prompt shows your project path first:
+
+   ```powershell
+   Copy-Item "$HOME\Downloads\starter-kit\.claude" . -Recurse -Force
+   ```
+
+   You should end up with `.claude\skills\…` inside your project. *(Prefer the mouse? Dragging the
+   `.claude` folder into your project root in File Explorer does exactly the same thing.)* Running it
+   twice is safe — it merges rather than nesting a second `.claude` inside the first. Claude finds the
+   skills automatically; there's no list to edit. See
    [`starter-kit/README.md`](starter-kit/README.md) for what each skill does.
 
 **✅ Checkpoint:** ask Claude, in plain English: **"What skills do you have available?"** It lists the

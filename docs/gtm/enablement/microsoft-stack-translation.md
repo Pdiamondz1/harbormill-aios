@@ -44,11 +44,11 @@ rather than to Claude itself. Those three swaps are the rest of this document.
 This is the one you'll use every day, saving work as a pull request (see Module 5 of
 `workflow-runbook.md`). The canonical form used throughout this kit:
 
-```bash
+```powershell
 az repos pr create --title "..." --description "..." --source-branch <branch> --target-branch main
 ```
 
-```bash
+```powershell
 az repos pr list
 ```
 
@@ -62,11 +62,11 @@ You (or Claude, acting for you) need to be signed in once per machine first: `az
 
 Work items — the Microsoft-stack name for what GitHub calls "issues" — live in Azure Boards instead:
 
-```bash
+```powershell
 az boards work-item create --title "..." --type Task
 ```
 
-```bash
+```powershell
 az boards work-item show --id <id>
 ```
 
@@ -81,11 +81,11 @@ defines the same checks in one file, `azure-pipelines.yml`, at the repo root —
 tests and checks automatically on every PR), just a different file format and a different place it
 runs:
 
-```bash
+```powershell
 az pipelines create --name "<pipeline-name>" --repository <repo> --branch main --yml-path azure-pipelines.yml
 ```
 
-```bash
+```powershell
 az pipelines run --name "<pipeline-name>"
 ```
 
