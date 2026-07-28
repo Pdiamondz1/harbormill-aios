@@ -178,8 +178,11 @@ the admin enable superpowers after; the skills work without the plugins. superpo
 brainstorming/planning/skill-creating; context7 = live library docs.
 ---
 # Module 1B · Install the starter kit
-- Get it: Azure DevOps → "Download as ZIP", or your facilitator's zip
-- Unzip it — right-click → Extract All, or in the terminal:
+- Download `starter-kit.zip` from the team folder:
+```
+Teams / SharePoint  →  <your team site>  →  AI Training
+```
+- Save it to Downloads, then unzip — Extract All, or:
 ```
 Expand-Archive "$HOME\Downloads\starter-kit.zip" "$HOME\Downloads\starter-kit" -Force
 ```
@@ -189,14 +192,18 @@ Copy-Item "$HOME\Downloads\starter-kit\.claude" . -Recurse -Force
 ```
 - Check it — ask Claude: "What skills do you have available?"
 @notes:
-This is the slide that was missing exact commands — don't hand-wave it. Both commands are tested and
-safe to re-run (copying a second time merges, it does not nest a .claude inside .claude). The one thing
-to say out loud: the SECOND command must run from THEIR project folder — the folder they opened in VS
-Code — not from Downloads. Have them check the terminal prompt shows the project path first. If a
-trainee prefers the mouse, dragging the .claude folder into the project root in File Explorer is
-exactly equivalent; dotted folders are visible on Windows, they just sort to the top. If you handed out
-a zip under a different name or they saved it somewhere other than Downloads, fix the path in the
-command — that is the only part that varies. Skills are auto-discovered: no list to edit, no restart.
+FACILITATOR: replace <your team site> on this slide with the real Teams/SharePoint path before you
+present — it is the only client-specific value in the deck, and it is left blank on purpose so this
+deck stays reusable. Both commands are tested and safe to re-run (copying a second time merges, it does
+not nest a .claude inside .claude). SHIP IT AS A ZIP, NOT AN EXPANDED FOLDER: the kit's payload lives
+in a dot-folder (.claude), and browser folder-upload commonly skips dot-folders while the SharePoint web
+view hides them — upload starter-kit.zip and the whole thing travels intact. The one thing to say out
+loud: the SECOND command must run from THEIR project folder — the folder they opened in VS Code — not
+from Downloads. Have them check the terminal prompt shows the project path first. If a trainee prefers
+the mouse, dragging the .claude folder into the project root in File Explorer is exactly equivalent;
+dotted folders are visible in File Explorer, they just sort to the top. If they saved the zip somewhere
+other than Downloads, fix the path in the command — that is the only part that varies. Skills are
+auto-discovered: no list to edit, no restart.
 ---
 # Give Claude its rulebook
 - `CLAUDE.md` — standing rules Claude reads first, every time
