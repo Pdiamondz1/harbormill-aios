@@ -171,14 +171,17 @@ plugin installs can be blocked (strictKnownMarketplaces) — confirm a normal us
 /plugin install context7@claude-plugins-official
 /reload-plugins
 ```
-- Copy the starter kit's `.claude/skills/` into your project root
+- Get the starter kit — Azure DevOps "Download as ZIP", or a zip from your facilitator
+- Copy its `.claude/skills/` into your project root
 - Check it: "What skills do you have available?"
 @notes:
 Type each /plugin line and let it install; /reload-plugins activates them without a restart — the
-marketplace line may say it's already added, that's fine. Then drop the starter kit's .claude/skills/
-folder into the project root; skills are auto-discovered, no list to edit. If /plugin is blocked, that's
-the Enterprise admin setting — hand out the skills folder and have the admin enable superpowers after.
-superpowers = brainstorming/planning/skill-creating; context7 = live library docs.
+marketplace line may say it's already added, that's fine. Attendees get the starter kit two ways — an
+Azure DevOps repo they Download-as-ZIP, or a zip you hand out (pre-stage it on each machine for a live
+session) — then drop its .claude/skills/ folder into the project root; skills are auto-discovered, no
+list to edit. If /plugin is blocked, that's the Enterprise admin setting — hand out the skills folder
+and have the admin enable superpowers after. superpowers = brainstorming/planning/skill-creating;
+context7 = live library docs.
 ---
 # Give Claude its rulebook
 - `CLAUDE.md` — standing rules Claude reads first, every time

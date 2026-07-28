@@ -41,4 +41,5 @@ security/leadership sign-off.
 
 **Before the room arrives:** terminal + VS Code open side by side · Contoso example reachable (don't
 clone live) · target Azure DevOps Repos + Boards created · `az login` confirmed · MCP connected ·
-`screenshots/` open as a fallback. **After:** hand everyone `first-week-cheat-sheet.md`.
+starter kit staged (Azure DevOps ZIP or a zip) · `screenshots/` open as a fallback. **After:** hand
+everyone `first-week-cheat-sheet.md`.

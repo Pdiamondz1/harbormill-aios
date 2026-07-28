@@ -43,9 +43,30 @@ Confirm every line below is true **before the day of the session**, not during i
   thing that stalls the toolkit step in the room.
 - **A copy of the kit.** The `docs/gtm/enablement/` folder (or the client's private copy of it) is
   reachable on every attendee's machine before the session starts.
+- **Starter kit staged** (Module 1B). Decide how attendees get the `starter-kit/` folder and set it up
+  ahead of the day — see "Distributing the starter kit" below. For a live under-45 session, pre-place it
+  on each machine so copying `.claude/skills/` in is instant.
 
 If any of these isn't true yet, fix it before scheduling the session — none of it is recoverable
 live without burning agenda time from the modules below.
+
+---
+
+## Distributing the starter kit (Module 1B)
+
+Attendees need your `starter-kit/` folder on their machine before they can copy its `.claude/skills/`
+into a project. Two ways — pick one and set it up ahead of the day:
+
+- **Azure DevOps repo (recommended — fits their stack, and it's updatable).** Create an Azure Repos
+  repo, push `starter-kit/` to it, and share it with the team. In the session they either **Download as
+  ZIP** from the repo's web UI (no git needed) or `git clone` it. When you improve a skill later, you
+  push once and they re-pull.
+- **Zip hand-out (simplest).** Zip the `starter-kit/` folder and send it — Teams, OneDrive, email, or a
+  USB stick. They unzip and drag `.claude/skills` into their project.
+
+For the tightest live formats, **pre-place the folder on each machine** so the copy step is instant and
+nothing depends on a download working in the room. The trainee-facing version of these two options is in
+`setup-guide.md` Module 1B, step "Get the starter kit."
 
 ---
 

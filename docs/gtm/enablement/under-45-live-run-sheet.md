@@ -19,8 +19,10 @@ protect the clock:
   can block it. **This is the make-or-break prereq.** (Fallback if blocked: skip the plugin step live,
   hand out the skills folder only, and have the admin enable superpowers afterward.)
 - **Enterprise sign-in method known** (SSO vs. a console-issued key), confirmed with the Claude admin.
-- **The starter kit is reachable** on each machine (a copy of `starter-kit/`), or ready to share so
-  they can drop `.claude/skills/` into their project.
+- **The starter kit is staged.** Either an **Azure DevOps repo** they Download-as-ZIP, or a **zip** you
+  hand out — and for this live format, pre-place `starter-kit/` on each machine so dropping
+  `.claude/skills/` into their project is instant. (See the facilitator guide's "Distributing the
+  starter kit.")
 - **VS Code installed**, with permission to install extensions.
 - **Your machine:** VS Code + a terminal open side by side, the starter kit reachable, deck ready.
 

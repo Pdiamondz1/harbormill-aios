@@ -227,9 +227,20 @@ installs in a couple of minutes.
    **create new skills**. `context7` lets Claude read up-to-date documentation for the tools you use.
    *(The first line may say the marketplace is already added — that's fine.)*
 
-3. **Add the skills folder.** Copy the starter kit's `.claude/skills/` folder into the root of your
-   project, so you end up with `.claude/skills/…` inside it. Claude finds them automatically — there's
-   no list to edit. See [`starter-kit/README.md`](starter-kit/README.md) for what each skill does.
+3. **Get the starter kit.** Your facilitator hands it to you one of two ways:
+
+   - **From Azure DevOps** — open the repo in your browser and click **Download as ZIP** (in the
+     "⋯" / Clone menu), then unzip it. No git needed. *(Comfortable with git? `git clone <repo-url>`
+     works too.)*
+   - **From a zip** — save the `starter-kit.zip` your facilitator sent (Teams / email / a shared drive /
+     USB) and unzip it.
+
+   Either way, you end up with a `starter-kit` folder that contains a `.claude/skills` folder.
+
+4. **Copy the skills into your project.** Copy that `.claude/skills` folder into the root of your
+   project, so you end up with `.claude/skills/…` inside it — in File Explorer, just drag it in. Claude
+   finds the skills automatically; there's no list to edit. See
+   [`starter-kit/README.md`](starter-kit/README.md) for what each skill does.
 
 **✅ Checkpoint:** ask Claude, in plain English: **"What skills do you have available?"** It lists the
 ones you just added — that confirms the toolkit is in place.
