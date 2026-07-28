@@ -55,14 +55,23 @@ live without burning agenda time from the modules below.
 ## Distributing the starter kit (Module 1B)
 
 Attendees need your `starter-kit/` folder on their machine before they can copy its `.claude/skills/`
-into a project. Two ways — pick one and set it up ahead of the day:
+into a project. Three ways — pick one and set it up ahead of the day:
 
-- **Azure DevOps repo (recommended — fits their stack, and it's updatable).** Create an Azure Repos
-  repo, push `starter-kit/` to it, and share it with the team. In the session they either **Download as
-  ZIP** from the repo's web UI (no git needed) or `git clone` it. When you improve a skill later, you
-  push once and they re-pull.
-- **Zip hand-out (simplest).** Zip the `starter-kit/` folder and send it — Teams, OneDrive, email, or a
-  USB stick. They unzip and drag `.claude/skills` into their project.
+- **Team folder in Teams / SharePoint / OneDrive (simplest for a Microsoft shop).** Drop
+  `starter-kit.zip` into a shared folder the team already has access to — e.g. a site's Documents
+  library under an **AI Training** folder — and put that path on the Module 1B slide. No new tooling,
+  no repo permissions, and everyone already knows how to reach it.
+- **Azure DevOps repo (most updatable).** Create an Azure Repos repo, push `starter-kit/` to it, and
+  share it with the team. In the session they either **Download as ZIP** from the repo's web UI (no git
+  needed) or `git clone` it. When you improve a skill later, you push once and they re-pull.
+- **Direct hand-out.** Send `starter-kit.zip` over email or a USB stick. Fine for a one-off.
+
+> ⚠️ **Upload a ZIP, never the expanded folder.** The kit's entire payload lives in `.claude/` — a
+> **dot-folder**. Browser folder-upload commonly skips dot-folders silently, and the SharePoint/OneDrive
+> web view hides them even when they did upload. Ship `starter-kit.zip` and the whole tree travels
+> intact. **Verify before the session:** download your own upload, unzip it, and confirm
+> `starter-kit\.claude\skills\` contains seven folders. If `.claude` is missing, the room gets a kit
+> with no skills in it and Module 1B dies on the spot.
 
 For the tightest live formats, **pre-place the folder on each machine** so the copy step is instant and
 nothing depends on a download working in the room. The trainee-facing version of these two options is in

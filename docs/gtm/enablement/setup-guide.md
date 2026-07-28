@@ -223,12 +223,15 @@ installs in a couple of minutes.
    **create new skills**. `context7` lets Claude read up-to-date documentation for the tools you use.
    *(The first line may say the marketplace is already added — that's fine.)*
 
-3. **Get the starter kit.** Your facilitator hands it to you one of two ways:
+3. **Get the starter kit.** Your facilitator hands it to you one of these ways:
 
+   - **From your team's shared folder (most likely)** — open the Teams / SharePoint site your
+     facilitator points you at, find the training folder, and download **`starter-kit.zip`**. Save it to
+     your **Downloads** folder.
    - **From Azure DevOps** — open the repo in your browser and click **Download as ZIP** (in the
      "⋯" / Clone menu). No git needed. *(Comfortable with git? `git clone <repo-url>` works too.)*
-   - **From a zip** — save the `starter-kit.zip` your facilitator sent (Teams / email / a shared drive /
-     USB).
+   - **From a zip sent to you** — save the `starter-kit.zip` your facilitator sent (email / a shared
+     drive / USB).
 
    Then unzip it — right-click → **Extract All**, or in the terminal:
 
