@@ -38,7 +38,9 @@ LOW_GB = 20  # flag anything below this many free GB
 
 
 def read_servers(path="servers.txt"):
-    with open(path, encoding="utf-8") as f:
+    # utf-8-sig, not utf-8: Notepad and PowerShell's Set-Content can write a
+    # byte-order mark, which would otherwise glue itself to the first server name.
+    with open(path, encoding="utf-8-sig") as f:
         return [line.strip() for line in f if line.strip()]
 
 
@@ -71,16 +73,16 @@ per line in `servers.txt`, each with a free-GB number and a status of `OK` or `L
 
 ## Done-criteria
 
-```bash
-python -c "import ast; ast.parse(open('disk_report.py').read())" && echo "syntax OK"
-python disk_report.py && test -f report.html && echo "report OK"
-grep -c "<tr>" report.html   # expect 4 (1 header row + 3 servers)
+```powershell
+python -c "import ast; ast.parse(open('disk_report.py').read())"; if ($?) { "syntax OK" }
+python disk_report.py; if (Test-Path report.html) { "report OK" }
+(Select-String -Path report.html -Pattern "<tr>" -AllMatches).Matches.Count   # expect 4 (1 header + 3 servers)
 ```
 Expected: `syntax OK`, `report OK`, row count `4`.
 
 ## Step 4 — Commit
 
-```bash
+```powershell
 git add disk_report.py
 git commit -m "feat(disk-report): v1 -- read servers.txt, check disk space, write report.html"
 ```

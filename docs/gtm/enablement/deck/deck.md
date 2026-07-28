@@ -107,22 +107,20 @@ follow on their own machines.
 # Module 1 · Install (in VS Code's terminal)
 - Open VS Code → open your project folder (File → Open Folder)
 - Open a terminal: Terminal → New Terminal (or Ctrl+`)
-- PowerShell (Windows default) — paste and Enter:
+- It opens in PowerShell — that's what we want. Paste and Enter:
 ```
 irm https://claude.ai/install.ps1 | iex
 ```
-- …or Git Bash (needs Git for Windows):
-```
-curl -fsSL https://claude.ai/install.sh | bash
-```
 - Then CLOSE & REOPEN the terminal → puts `claude` on PATH
 @notes:
-Do the install inside VS Code's own terminal so everything stays in one window. PowerShell needs
-nothing preinstalled — the simplest path for a Microsoft shop. The close-and-reopen step is not
-optional: the installer adds `claude` to PATH and the terminal only sees it after a restart —
-skipping it is the #1 reason "claude isn't recognized." Don't work around a PowerShell
-script-execution policy live; that's an IT question. Confirm the Enterprise sign-in method (SSO vs.
-a console key) with the Claude admin before the session.
+Do the install inside VS Code's own terminal so everything stays in one window. PowerShell is the
+default and the only shell this deck uses — don't offer the room a choice of shells, it's a decision
+they can't make and it costs time. If someone is already standardised on Git Bash, their line is
+`curl -fsSL https://claude.ai/install.sh | bash` (needs Git for Windows) and everything after is
+identical. The close-and-reopen step is not optional: the installer adds `claude` to PATH and the
+terminal only sees it after a restart — skipping it is the #1 reason "claude isn't recognized." Don't
+work around a PowerShell script-execution policy live; that's an IT question. Confirm the Enterprise
+sign-in method (SSO vs. a console key) with the Claude admin before the session.
 ---
 # Module 1 · Sign in + the two faces
 - Start Claude & sign in (Enterprise account):
@@ -163,25 +161,42 @@ docs. The starter kit's skills folder is the toolbox. ADMIN CHECK FIRST: on mana
 plugin installs can be blocked (strictKnownMarketplaces) — confirm a normal user can run
 `/plugin install` before the session, or the next slide won't run in the room.
 ---
-# Module 1B · The commands
-- Add the workflow + live docs:
+# Module 1B · Add the workflow
+- Type each line in Claude, let it finish, then the next:
 ```
 /plugin marketplace add anthropics/claude-plugins-official
 /plugin install superpowers@claude-plugins-official
 /plugin install context7@claude-plugins-official
 /reload-plugins
 ```
-- Get the starter kit — Azure DevOps "Download as ZIP", or a zip from your facilitator
-- Copy its `.claude/skills/` into your project root
-- Check it: "What skills do you have available?"
+- superpowers = the thinking workflow · context7 = live docs
 @notes:
 Type each /plugin line and let it install; /reload-plugins activates them without a restart — the
-marketplace line may say it's already added, that's fine. Attendees get the starter kit two ways — an
-Azure DevOps repo they Download-as-ZIP, or a zip you hand out (pre-stage it on each machine for a live
-session) — then drop its .claude/skills/ folder into the project root; skills are auto-discovered, no
-list to edit. If /plugin is blocked, that's the Enterprise admin setting — hand out the skills folder
-and have the admin enable superpowers after. superpowers = brainstorming/planning/skill-creating;
-context7 = live library docs.
+marketplace line may say it's already added, that's fine. If /plugin is blocked, that's the Enterprise
+admin setting (strictKnownMarketplaces) — skip to the next slide, hand out the skills folder, and have
+the admin enable superpowers after; the skills work without the plugins. superpowers =
+brainstorming/planning/skill-creating; context7 = live library docs.
+---
+# Module 1B · Install the starter kit
+- Get it: Azure DevOps → "Download as ZIP", or your facilitator's zip
+- Unzip it — right-click → Extract All, or in the terminal:
+```
+Expand-Archive "$HOME\Downloads\starter-kit.zip" "$HOME\Downloads\starter-kit" -Force
+```
+- Now from YOUR project folder, copy the skills in:
+```
+Copy-Item "$HOME\Downloads\starter-kit\.claude" . -Recurse -Force
+```
+- Check it — ask Claude: "What skills do you have available?"
+@notes:
+This is the slide that was missing exact commands — don't hand-wave it. Both commands are tested and
+safe to re-run (copying a second time merges, it does not nest a .claude inside .claude). The one thing
+to say out loud: the SECOND command must run from THEIR project folder — the folder they opened in VS
+Code — not from Downloads. Have them check the terminal prompt shows the project path first. If a
+trainee prefers the mouse, dragging the .claude folder into the project root in File Explorer is
+exactly equivalent; dotted folders are visible on Windows, they just sort to the top. If you handed out
+a zip under a different name or they saved it somewhere other than Downloads, fix the path in the
+command — that is the only part that varies. Skills are auto-discovered: no list to edit, no restart.
 ---
 # Give Claude its rulebook
 - `CLAUDE.md` — standing rules Claude reads first, every time

@@ -33,6 +33,15 @@ az login
 az devops configure --defaults organization=https://dev.azure.com/<your-org> project=Contoso-NOC
 ```
 
+**Pre-flight this on the demo machine, not on the day.** Having `az` installed is *not* enough —
+Modules 5 and 7 need the `azure-devops` extension *and* a completed `az login`, and a fresh machine
+has neither. Two commands tell you where you stand:
+
+```powershell
+az extension list --query "[].name" -o tsv     # want to see: azure-devops
+az account show --query "user.name" -o tsv     # silent/error = you are not logged in
+```
+
 ## Step 1 — Open a fresh Claude session in the sandbox
 
 Open a **new terminal** (or a new VS Code window on the folder), then:
@@ -84,8 +93,9 @@ git init; git checkout -b feature/disk-report
 > Now build disk_report.py from the plan — read servers.txt, check free space with shutil.disk_usage,
 > and write report.html.
 
-Make a `servers.txt` with a couple of local paths (`C:\`, `C:\Windows`), run `python disk_report.py`,
-open `report.html`. Then commit and open the PR:
+Make a `servers.txt` with the plan's three local paths (`C:\`, `C:\Windows`, `C:\Windows\System32` —
+three, so the plan's done-criteria row count of 4 lands), run `python disk_report.py`, open
+`report.html`. Then commit and open the PR:
 
 ```powershell
 git add -A; git commit -m "feat: disk report v1"
@@ -118,3 +128,10 @@ start clean from Step 0.
   slow down; that's where your pre-warming and patience matter.
 - **Notice where you'd rephrase** for a non-technical room — every place you reach for jargon is a place
   to swap in the glossary's Windows-admin analogy instead.
+- **Know the one confusing error in Module 5.** If `python disk_report.py` dies with
+  `OSError: [WinError 123] The filename, directory name, or volume label syntax is incorrect`, the
+  cause is almost never the server path — it's an invisible byte-order mark on `servers.txt`'s first
+  line, which Notepad and PowerShell's `Set-Content -Encoding utf8` both write. The reference
+  `sample-plan.md` avoids it by reading with `encoding="utf-8-sig"`. Claude, generating the script
+  fresh in the room, may well write plain `"utf-8"` instead — if the room hits this, that one-word
+  change is the fix, and it's a good live lesson in reading an error rather than fearing it.

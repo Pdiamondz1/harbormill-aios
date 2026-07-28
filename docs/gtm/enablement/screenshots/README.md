@@ -26,7 +26,7 @@ Use the filenames below verbatim, or the image won't appear.
 
 | File | What it should show |
 |---|---|
-| `claude-code-installer.png` | The Claude Code installer running in VS Code's integrated terminal (PowerShell or Git Bash) |
+| `claude-code-installer.png` | The Claude Code installer running in VS Code's integrated terminal (PowerShell) |
 | 🔒 `claude-code-sign-in.png` | The sign-in prompt in a browser — crop the account email |
 | `vscode-extensions-search.png` | Searching "Claude Code" in the VS Code Extensions panel |
 | `vscode-terminal-open.png` | Opening a new terminal from VS Code's Terminal menu |
@@ -72,7 +72,7 @@ Follow this top to bottom; it matches the session flow.
 **Session 1 — "Set it up" (`setup-guide.md`)**
 
 - Module 1 — Get the tools
-  1. Installer running in VS Code's terminal (PowerShell or Git Bash) → `claude-code-installer.png`
+  1. Installer running in VS Code's terminal (PowerShell) → `claude-code-installer.png`
   2. 🔒 Browser sign-in prompt *(crop the email)* → `claude-code-sign-in.png`
   3. Extensions panel with "Claude Code" searched → `vscode-extensions-search.png`
   4. New terminal opened from the Terminal menu → `vscode-terminal-open.png`

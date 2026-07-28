@@ -122,10 +122,8 @@ Work through this against the Contoso example's v1 disk-check script:
 
 4. **Share it for review.** Ask Claude to open a pull request. In an Azure DevOps shop, this runs:
 
-   ```bash
-   az repos pr create --title "Add disk_report.py v1" \
-     --description "Reads servers.txt, checks free disk space, writes report.html." \
-     --source-branch <branch> --target-branch main
+   ```powershell
+   az repos pr create --title "Add disk_report.py v1" --description "Reads servers.txt, checks free disk space, writes report.html." --source-branch <branch> --target-branch main
    ```
 
    `<branch>` is whatever branch your sandbox is on — ask Claude *"what branch am I on?"* if you're
